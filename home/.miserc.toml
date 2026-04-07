@@ -1,0 +1,13 @@
+# .miserc.toml — early-init settings loaded before config discovery
+# https://mise.jdx.dev/configuration/environments.html
+#
+# This file is committed to VCS and sets trusted paths so mise doesn't
+# prompt interactively when activating in new clones or containers.
+
+[settings]
+trusted_config_paths = [
+  "/workspace",
+  "~/workspace/github.com/laidback",
+  "~/repos/github.com/laidback",
+  "~/repos/git.buts.hilti.cloud",
+]

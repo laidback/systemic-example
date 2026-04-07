@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "laidback workspace config",
+  "description": "Schema for laidback-workspace.json",
+  "type": "object",
+  "required": ["workspace", "git", "version"],
+  "properties": {
+    "workspace": {
+      "type": "string",
+      "description": "Absolute path to the workspace root"
+    },
+    "git": {
+      "type": "object",
+      "required": ["server", "group"],
+      "properties": {
+        "server": {
+          "type": "string",
+          "description": "Git server hostname"
+        },
+        "group": {
+          "type": "string",
+          "description": "Default git org/group/namespace"
+        }
+      },
+      "additionalProperties": false
+    },
+    "cluster": {
+      "type": "object",
+      "properties": {
+        "default": {
+          "type": "string",
+          "description": "Default kubectl context name"
+        }
+      },
+      "additionalProperties": false
+    },
+    "version": {
+      "type": "string",
+      "description": "Config schema version"
+    }
+  },
+  "additionalProperties": false
+}

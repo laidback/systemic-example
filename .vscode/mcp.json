@@ -1,0 +1,56 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "gitlab-token",
+      "description": "Gitlab Token to read API",
+      "password": true
+    },
+    {
+      "type": "promptString",
+      "id": "github_mcp_pat",
+      "description": "GitHub Copilot MCP Personal Access Token",
+      "password": true
+    }
+  ],
+  "servers": {
+    "shiftctl": {
+      "type": "stdio",
+      "command": "docker",
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "--entrypoint",
+        "node",
+        "laidback-dev:latest",
+        "/workspace/github.com/laidback/laidback-system/shiftmcp/server.js"
+      ]
+    },
+
+    "gitlabMcp": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@zereight/mcp-gitlab"],
+      "env": {
+        "GITLAB_PERSONAL_ACCESS_TOKEN": "${input:gitlab-token}",
+        "GITLAB_API_URL": "https://git.buts.hilti.cloud/api/v4",
+        "GITLAB_READ_ONLY_MODE": "true",
+        "USE_GITLAB_WIKI": "false",
+        "USE_MILESTONE": "false",
+        "USE_PIPELINE": "true"
+      }
+    },
+    "atlassianMcp": {
+      "type": "http",
+      "url": "https://mcp.atlassian.com/v1/sse"
+    },
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${input:github_mcp_pat}"
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# Built binary (produced by make shiftctl/build or go build ./cmd/shiftctl)
+/shiftctl

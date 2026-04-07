@@ -1,0 +1,91 @@
+# ─── Temp / OS ───────────────────────────────────────────────
+*.swp
+*.swo
+*.old
+*.bak
+*~
+.DS_Store
+
+# ─── Shell history ───────────────────────────────────────────
+.zsh_history
+.bash_history
+.bashrc
+.zcompdump*
+
+# ─── VS Code ────────────────────────────────────────────────
+.vscode/*.local.*
+.vscode/settings.local.json
+.vscode/*-local.json
+# Keep: .vscode/settings.json, .vscode/mcp.json
+
+# ─── Go build artifacts ─────────────────────────────────────
+shiftctl/shiftctl
+
+# ─── Node / Python build artifacts ──────────────────────────
+node_modules/
+*.pyc
+__pycache__/
+*.log
+
+# ─── mise ────────────────────────────────────────────────────
+# mise.toml is tracked (single source of truth)
+mise.local.toml
+mise.*.local.toml
+mise.lock
+
+# ─── Secrets (never commit) ─────────────────────────────────
+.secrets.json
+!.secrets.json.example
+*.pem
+*.key
+*.cert
+*.crt
+.env*
+secrets.yml
+credentials.json
+
+# ─── Home dotfiles — tracked templates, ignored runtime ─────
+home/.oh-my-zsh/custom/plugins/*
+!home/.oh-my-zsh/custom/plugins/.gitkeep
+!home/.oh-my-zsh/custom/themes/
+home/.vim/
+home/.aws/*
+!home/.aws/config
+home/.config/gh/hosts.yml
+home/.config/github-copilot/
+home/.config/go/
+home/.config/gopls/
+home/.kube/*
+!home/.kube/kind
+
+# ─── Root .config (not home/.config) ────────────────────────
+/.config/
+!.config/starship.toml
+!.config/mise/
+!.config/mods/mods.yml
+
+# ─── Misc ────────────────────────────────────────────────────
+*.code-workspace
+
+# Local / leftover untracked files
+.gitattributes
+.github/README.md
+.github/copilot-instructions.md
+LICENSE
+OPENCLAW.md
+config/
+etc/
+github/
+home/.bashrc
+mise.toml
+templates/
+# Exception: shiftctl templates are committed source files
+!shiftctl/templates/
+!shiftctl/templates/**
+vscode/
+
+# GitLab CI — local only, not committed to GitHub
+.gitlab-ci.yml
+.gitlab-ci.docker.yml
+shiftctl/node_modules
+shiftctl/dist

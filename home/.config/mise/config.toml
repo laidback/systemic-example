@@ -1,0 +1,39 @@
+# mise global config — laidback-system container/host settings
+# https://mise.jdx.dev/configuration.html
+#
+# Baked into image via: COPY home/ /home/laidback/
+# Override at runtime (read-only mount):
+#   docker run -v ~/.config/mise/config.toml:/home/laidback/.config/mise/config.toml:ro ...
+#
+# Tool versions are now managed by mise profiles:
+#   mise.toml         — dev (latest-allowed, WSL default)
+#   mise.docker.toml  — docker (pinned, activate_aggressive)
+#   mise.ci.toml      — CI (pinned, fail-closed)
+
+[settings]
+# Activate mise shims for all child processes (not just interactive shells)
+activate_aggressive = true
+# Pre-trust the common repo roots used by laidback workspaces.
+trusted_config_paths = [
+	"/workspace",
+	"~/repos/github.com/laidback",
+	"~/repos/git.buts.hilti.cloud",
+]
+
+# Global tool versions — fallback when outside a project directory.
+# Pinned to avoid GitHub API calls on every shell activation.
+# Project-level mise.toml takes precedence when you cd into a repo.
+# Keep in sync with mise.docker.toml.
+[tools]
+node = "24.14.1"
+python = "3.14.3"
+jq = "1.8.1"
+gh = "2.89.0"
+glab = "1.91.0"
+kubectl = "1.35.3"
+helm = "4.1.3"
+starship = "1.24.2"
+zoxide = "0.9.9"
+flux2 = "2.8.3"
+age = "1.3.1"
+sops = "3.12.2"

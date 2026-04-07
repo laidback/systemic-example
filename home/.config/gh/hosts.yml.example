@@ -1,0 +1,12 @@
+# GitHub CLI auth hosts template (no secrets)
+# Copy to ~/.config/gh/hosts.yml after authenticating with:
+#   gh auth login
+#
+# This file is intentionally not tracked as real auth state may contain tokens.
+# The actual hosts.yml should be user-specific and generated locally.
+
+github.com:
+    users: {}
+    git_protocol: https
+    oauth_token: ""
+    user: ""

@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# pre-commit hook — privacy guard
+# Warns on patterns that suggest private information is being committed
+
+set -euo pipefail
+
+STAGED=$(git diff --cached --name-only 2>/dev/null || true)
+[[ -z "$STAGED" ]] && exit 0
+
+VIOLATIONS=()
+
+check() {
+  local label="$1"; shift
+  local pattern="$1"; shift
+  local files=("$@")
+  for f in "${files[@]}"; do
+    [[ -f "$f" ]] || continue
+    if grep -qiP "$pattern" "$f" 2>/dev/null; then
+      VIOLATIONS+=("$f: $label")
+    fi
+  done
+}
+
+# shellcheck disable=SC2206
+FILES=($STAGED)
+
+# Token patterns
+check "possible API token/secret"    '(ghp_|github_pat_|xox[baprs]-|sk-[a-z0-9]{20,}|[0-9]+:AA[a-zA-Z0-9_-]{30,})' "${FILES[@]}"
+
+# Email addresses (not placeholders)
+check "email address"                '[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}' "${FILES[@]}"
+
+# Real names in sensitive context (heuristic — names adjacent to personal context words)
+check "possible real name"           '(co-parent|coparent|childcare|appointment|gmail|calendar).*[A-Z][a-z]+ [A-Z][a-z]+' "${FILES[@]}"
+
+# Telegram IDs (long numeric IDs)
+check "possible Telegram chat/user ID" '(-100[0-9]{10}|[0-9]{9,10})' "${FILES[@]}"
+
+# Runner tokens
+check "possible GitLab runner token"  'GR[0-9]+(runners_token|[a-zA-Z0-9]{20,})' "${FILES[@]}"
+
+# Common secret key names with values
+check "secret key with value"         '(password|secret|token|api_key)\s*[:=]\s*["\x27][^"\x27{][^"\x27]+["\x27]' "${FILES[@]}"
+
+if [[ ${#VIOLATIONS[@]} -gt 0 ]]; then
+  echo ""
+  echo "┌─ ⚠️  PRIVACY GUARD — potential private data detected ──────────────"
+  for v in "${VIOLATIONS[@]}"; do
+    echo "│  $v"
+  done
+  echo "│"
+  echo "│  Review carefully before committing."
+  echo "│  Use {PLACEHOLDER} for real values."
+  echo "│  See PRIVACY.md for the full policy."
+  echo "└────────────────────────────────────────────────────────────────────"
+  echo ""
+  echo "To bypass (only if you're sure): git commit --no-verify"
+  echo ""
+  exit 1
+fi
+
+exit 0
